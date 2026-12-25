@@ -8,43 +8,80 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggle = document.getElementById('themeToggle');
     const root = document.documentElement;
 
-    // Check saved preference or default to light
-    const savedTheme = localStorage.getItem('skynet-theme') || 'light';
-    if (savedTheme === 'dark') {
-        root.setAttribute('data-theme', 'dark');
+    function readTheme() {
+        try {
+            return localStorage.getItem('skynet-theme') || 'light';
+        } catch (e) {
+            return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        }
     }
 
-    themeToggle.addEventListener('click', () => {
-        const isDark = root.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-            root.removeAttribute('data-theme');
-            localStorage.setItem('skynet-theme', 'light');
-        } else {
+    function applyTheme(theme) {
+        if (theme === 'dark') {
             root.setAttribute('data-theme', 'dark');
-            localStorage.setItem('skynet-theme', 'dark');
+            root.style.colorScheme = 'dark';
+        } else {
+            root.removeAttribute('data-theme');
+            root.style.colorScheme = 'light';
         }
-    });
+        try {
+            localStorage.setItem('skynet-theme', theme);
+        } catch (e) {
+            // Ignore storage errors (e.g. restricted browsing contexts)
+        }
+    }
+
+    // Sync initial theme (inline <head> script handles pre-paint to prevent FOUC)
+    if (readTheme() === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        root.style.colorScheme = 'dark';
+    } else {
+        root.removeAttribute('data-theme');
+        root.style.colorScheme = 'light';
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const isDark = root.getAttribute('data-theme') === 'dark';
+            applyTheme(isDark ? 'light' : 'dark');
+        });
+    }
 
     // --- Mobile Menu Toggle ---
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
 
-    menuToggle.addEventListener('click', () => {
-        const isOpen = navLinks.classList.toggle('open');
-        menuToggle.classList.toggle('active');
-        menuToggle.setAttribute('aria-expanded', isOpen);
-        document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
+    function closeMobileMenu(returnFocus = false) {
+        if (!navLinks || !menuToggle) return;
+        navLinks.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+        if (returnFocus) {
+            menuToggle.focus();
+        }
+    }
 
-    // Close mobile menu on link click
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            menuToggle.classList.remove('active');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            menuToggle.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            document.body.style.overflow = isOpen ? 'hidden' : '';
         });
-    });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => closeMobileMenu(false));
+        });
+
+        // Close mobile menu on Escape and return focus to toggle button
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                closeMobileMenu(true);
+            }
+        });
+    }
 
     // --- Sticky Header ---
     const header = document.getElementById('header');
@@ -113,30 +150,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     revealElements.forEach(el => revealObserver.observe(el));
 
-    // --- Smooth scroll for anchor links ---
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                const headerOffset = 80;
-                const elementPosition = target.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
     // --- Contact Form Handling ---
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
     const submitBtn = document.getElementById('submitBtn');
 
-    if (contactForm) {
+    function renderFormErrorFallback(name, email, phone, companyVal, propVal, msgVal) {
+        const subject = encodeURIComponent('Security Assessment Request from ' + name);
+        const body = encodeURIComponent(
+            `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${companyVal}\nProperty Type: ${propVal}\nSource: ${window.location.pathname}\nMessage: ${msgVal}`
+        );
+        const mailtoHref = `mailto:sales@skynetmonitoring.com?subject=${subject}&body=${body}`;
+
+        formStatus.textContent = '';
+        formStatus.className = 'form-status error';
+        formStatus.appendChild(document.createTextNode('We could not submit your request automatically. Please email us directly at '));
+
+        const mailLink = document.createElement('a');
+        mailLink.href = mailtoHref;
+        mailLink.textContent = 'sales@skynetmonitoring.com';
+        formStatus.appendChild(mailLink);
+
+        formStatus.appendChild(document.createTextNode(' or call '));
+
+        const phoneLink = document.createElement('a');
+        phoneLink.href = 'tel:+16783107570';
+        phoneLink.textContent = '(678) 310-7570';
+        formStatus.appendChild(phoneLink);
+
+        formStatus.appendChild(document.createTextNode('. Your form entries were kept above.'));
+    }
+
+    if (contactForm && formStatus && submitBtn) {
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -153,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Submit via FormSubmit AJAX endpoint
             submitBtn.disabled = true;
-            submitBtn.innerHTML = 'Sending...';
+            submitBtn.textContent = 'Sending...';
 
             try {
                 const ajaxUrl = contactForm.action.includes('/ajax/')
@@ -181,23 +226,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     throw new Error(data.message || 'Form submission failed');
                 }
             } catch (err) {
-                // Fallback to mailto
-                const companyVal = document.getElementById('company')?.value || '';
+                const companyVal = document.getElementById('company')?.value.trim() || '';
                 const propVal = document.getElementById('property-type')?.value || '';
-                const msgVal = document.getElementById('message')?.value || '';
-                const subject = encodeURIComponent('Security Assessment Request from ' + name);
-                const body = encodeURIComponent(
-                    `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nCompany: ${companyVal}\nProperty Type: ${propVal}\nSource: ${window.location.pathname}\nMessage: ${msgVal}`
-                );
-                window.location.href = `mailto:sales@skynetmonitoring.com?subject=${subject}&body=${body}`;
-                formStatus.textContent = 'Opening your email client...';
-                formStatus.className = 'form-status success';
-                if (typeof gtag === 'function') {
-                    gtag('event', 'generate_lead', {
-                        form_location: window.location.pathname,
-                        method: 'mailto_fallback'
-                    });
-                }
+                const msgVal = document.getElementById('message')?.value.trim() || '';
+                renderFormErrorFallback(name, email, phone, companyVal, propVal, msgVal);
             }
 
             submitBtn.disabled = false;
@@ -226,8 +258,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // --- Animate stat numbers ---
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function animateCounter(element, target) {
-        if (!/^(?:<|Up to )?\d+(?:\.\d+)?(?:\+|%|s)?$/i.test(target)) {
+        if (prefersReducedMotion || !/^(?:<|Up to )?\d+(?:\.\d+)?(?:\+|%|s)?$/i.test(target)) {
             element.textContent = target;
             return;
         }

@@ -45,7 +45,7 @@ const header = `  <header class="header" id="header">
         <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
         <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
       </button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </header>`;
 
@@ -169,19 +169,19 @@ function renderContactSection(page) {
               <div class="form-grid">
                 <div class="form-group">
                   <label for="name">Full Name *</label>
-                  <input type="text" id="name" name="name" required placeholder="John Smith">
+                  <input type="text" id="name" name="name" autocomplete="name" required placeholder="John Smith">
                 </div>
                 <div class="form-group">
                   <label for="company">Company</label>
-                  <input type="text" id="company" name="company" placeholder="Your company name">
+                  <input type="text" id="company" name="company" autocomplete="organization" placeholder="Your company name">
                 </div>
                 <div class="form-group">
                   <label for="email">Email Address *</label>
-                  <input type="email" id="email" name="email" required placeholder="john@company.com">
+                  <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required placeholder="john@company.com">
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone Number *</label>
-                  <input type="tel" id="phone" name="phone" required placeholder="(678) 555-0199">
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="(678) 555-0199">
                 </div>
                 <div class="form-group full-width">
                   <label for="property-type">Property Type</label>
@@ -208,7 +208,7 @@ function renderContactSection(page) {
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
               </div>
-              <div class="form-status" id="formStatus"></div>
+              <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
           </div>
         </div>
@@ -279,6 +279,24 @@ function render(page) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('skynet-theme');
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.style.colorScheme = 'dark';
+        } else {
+          document.documentElement.style.colorScheme = 'light';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <link rel="dns-prefetch" href="https://formsubmit.co">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDWJHD9QR2"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -286,10 +304,6 @@ function render(page) {
     gtag('js', new Date());
     gtag('config', 'G-JDWJHD9QR2');
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://formsubmit.co">
   <title>${page.title}</title>
   <meta name="description" content="${page.description}">
   <meta name="robots" content="index, follow">
@@ -315,8 +329,9 @@ function render(page) {
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f97316'/%3E%3Cpath d='M16 8 L10 14 L16 14 L14 24 L22 16 L16 16 Z' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
 ${header}
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="container">
         <p class="breadcrumb"><a href="/">Home</a> / ${page.crumb}</p>

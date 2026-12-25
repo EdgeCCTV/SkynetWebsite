@@ -76,8 +76,41 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 2000;
+  padding: 12px 18px;
+  background: var(--orange-600);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 body {
@@ -434,8 +467,6 @@ button {
   line-height: 1.1;
   color: #ffffff;
   margin-bottom: 24px;
-  animation: fadeInUp 0.8s ease 0.1s forwards;
-  opacity: 0;
 }
 
 .hero p {
@@ -444,16 +475,12 @@ button {
   line-height: 1.8;
   margin-bottom: 40px;
   max-width: 560px;
-  animation: fadeInUp 0.8s ease 0.2s forwards;
-  opacity: 0;
 }
 
 .hero-actions {
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
-  animation: fadeInUp 0.8s ease 0.3s forwards;
-  opacity: 0;
 }
 
 .btn {
@@ -502,8 +529,6 @@ button {
   margin-top: 64px;
   padding-top: 40px;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
-  animation: fadeInUp 0.8s ease 0.4s forwards;
-  opacity: 0;
 }
 
 .hero-stat h3 {
@@ -1110,6 +1135,12 @@ button {
   color: #ef4444;
 }
 
+.form-status a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* ============================================
    FOOTER
    ============================================ */
@@ -1442,11 +1473,13 @@ button {
     flex-direction: column;
     justify-content: center;
     gap: 24px;
-    transition: right var(--transition-base);
+    visibility: hidden;
+    transition: right var(--transition-base), visibility var(--transition-base);
   }
 
   .nav-links.open {
     right: 0;
+    visibility: visible;
   }
 
   .nav-links a {
