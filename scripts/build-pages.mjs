@@ -305,12 +305,15 @@ function render(page) {
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${escapeAttr(page.title)}">
   <meta property="og:description" content="${escapeAttr(page.description)}">
-  <meta property="og:image" content="${site}/hero-bg.webp">
+  <meta property="og:image" content="${site}/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Skynet Monitoring 24/7 Security Operations Center in Marietta, Georgia">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttr(page.title)}">
   <meta name="twitter:description" content="${escapeAttr(page.description)}">
-  <meta name="twitter:image" content="${site}/hero-bg.webp">
+  <meta name="twitter:image" content="${site}/og-image.jpg">
   <script type="application/ld+json">
   ${schemaFor(page)}
   </script>
