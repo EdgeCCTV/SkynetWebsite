@@ -42,6 +42,6 @@ grep -ril "<topic>" docs/notes docs/history
 ## Analytics & Brand Rules
 
 - Dedicated GA4 stream: `G-JDWJHD9QR2` (`generate_lead`, `click_to_call`, `file_download` in `main.js`).
-- Assessment forms submit to `https://formsubmit.co/ajax/sales@skynetmonitoring.com` with `source_page` tracking.
+- Assessment forms submit to first-party `/api/contact/` (Vercel Serverless Function via Gmail SMTP `SMTP_USER`/`SMTP_PASS`, matching `Website - Site Survey Edge`) with `source_page` tracking and optional `TURNSTILE_SECRET_KEY`. Do not add a `"build"`/`"vercel-build"` script in `package.json` while `scripts` is in `.vercelignore`.
 - Do not add `"nationwide"`, `99.9%`, or `500+` claims; keep Atlanta/Georgia focus and Georgia Low Voltage Contractor License `LVU407024`.
 - Do not create a second Google Business Profile at 2470 Windy Hill without Robert's explicit confirmation.

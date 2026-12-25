@@ -287,6 +287,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (contactForm && formStatus && submitBtn) {
+        if (new URLSearchParams(window.location.search).get('submitted') === '1') {
+            formStatus.textContent = 'Thank you! We\'ll be in touch within 24 hours.';
+            formStatus.className = 'form-status success';
+        }
+
         const nameInput = document.getElementById('name');
         const emailInput = document.getElementById('email');
         const phoneInput = document.getElementById('phone');
@@ -307,6 +312,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = nameInput ? nameInput.value.trim() : '';
             const email = emailInput ? emailInput.value.trim() : '';
             const phone = phoneInput ? phoneInput.value.trim() : '';
+            const companyVal = document.getElementById('company')?.value.trim() || '';
+            const propVal = document.getElementById('property-type')?.value || '';
+            const msgVal = document.getElementById('message')?.value.trim() || '';
+            const sourcePage = contactForm.querySelector('input[name="source_page"]')?.value || window.location.pathname;
+            const honeyVal = contactForm.querySelector('input[name="_honey"]')?.value || '';
 
             const invalidFields = [];
             if (!name && nameInput) invalidFields.push(nameInput);
@@ -332,35 +342,44 @@ document.addEventListener('DOMContentLoaded', () => {
             const timeoutId = setTimeout(() => controller.abort(), 12000);
 
             try {
-                const ajaxUrl = contactForm.action.includes('/ajax/')
-                    ? contactForm.action
-                    : contactForm.action.replace('https://formsubmit.co/', 'https://formsubmit.co/ajax/');
-                const formData = new FormData(contactForm);
-                const response = await fetch(ajaxUrl, {
+                const endpoint = contactForm.getAttribute('action') || '/api/contact/';
+                const response = await fetch(endpoint, {
                     method: 'POST',
-                    body: formData,
-                    headers: { 'Accept': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        company: companyVal,
+                        email,
+                        phone,
+                        property_type: propVal,
+                        message: msgVal,
+                        source_page: sourcePage,
+                        _honey: honeyVal
+                    }),
                     signal: controller.signal
                 });
                 const data = await response.json().catch(() => null);
 
-                if (response.ok && data && (data.success === 'true' || data.success === true)) {
+                if (response.ok && data && data.ok === true) {
                     formStatus.textContent = 'Thank you! We\'ll be in touch within 24 hours.';
                     formStatus.className = 'form-status success';
                     contactForm.reset();
                     if (typeof window.gtag === 'function') {
                         window.gtag('event', 'generate_lead', {
                             form_location: window.location.pathname,
-                            method: 'formsubmit'
+                            method: 'api_contact'
                         });
                     }
+                } else if (response.status === 400 && data && typeof data.error === 'string') {
+                    formStatus.textContent = data.error;
+                    formStatus.className = 'form-status error';
                 } else {
-                    throw new Error((data && data.message) || 'Form submission failed');
+                    throw new Error((data && data.error) || 'Form submission failed');
                 }
             } catch (err) {
-                const companyVal = document.getElementById('company')?.value.trim() || '';
-                const propVal = document.getElementById('property-type')?.value || '';
-                const msgVal = document.getElementById('message')?.value.trim() || '';
                 renderFormErrorFallback(name, email, phone, companyVal, propVal, msgVal);
             } finally {
                 clearTimeout(timeoutId);
