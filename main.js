@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         window.addEventListener('scroll', handleHeaderScroll, { passive: true });
-        handleHeaderScroll();
+        requestAnimationFrame(handleHeaderScroll);
     }
 
     // --- Active Nav Link Scrollspy (native CSS + IntersectionObserver fallback) ---
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 });
             };
-            syncAriaCurrent();
+            requestAnimationFrame(syncAriaCurrent);
             document.addEventListener('scrollend', syncAriaCurrent, { passive: true });
         } else if ('IntersectionObserver' in window && sections.length > 0) {
             const clearActive = () => {
@@ -241,6 +241,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     }, delay);
 
                     revealObserver.unobserve(entry.target);
+                } else if (entry.boundingClientRect.top < window.innerHeight) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
                 }
             });
         }, {
@@ -248,13 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
             rootMargin: '0px 0px -20px 0px'
         });
 
-        revealElements.forEach(el => {
-            if (el.getBoundingClientRect().top < window.innerHeight) {
-                el.classList.add('visible');
-            } else {
-                revealObserver.observe(el);
-            }
-        });
+        revealElements.forEach(el => revealObserver.observe(el));
     }
 
     // --- Contact Form Handling ---
