@@ -23,6 +23,7 @@ Where files live in `/home/edgedev/Dev/Edge/Website - Skynet Monitoring`.
 | `dealership-security-monitoring/index.html` | Generated inner page (`/dealership-security-monitoring/`) |
 | `virtual-escorts/index.html` | Generated inner page (`/virtual-escorts/`) |
 | `hero-bg.*` / `hero-bg-mobile.*` | Homepage hero background images (AVIF, WebP) |
+| `og-image.jpg` | 1200×630 Open Graph / Twitter social preview image |
 | `skynet-monitoring-brochure.pdf` | Compressed brochure PDF (~2.0 MB) |
 | `vercel.json` | 308 redirects (`/index.html`, slashless paths, legacy brochure filename) |
 | `robots.txt` | Crawler rules (`GPTBot` and `Google-Extended` disallowed) |
