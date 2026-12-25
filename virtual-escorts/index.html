@@ -3,31 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    (function () {
-      try {
-        var theme = localStorage.getItem('skynet-theme');
-        if (theme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          document.documentElement.style.colorScheme = 'dark';
-        } else {
-          document.documentElement.style.colorScheme = 'light';
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="color-scheme" content="light">
+  <script>(function(){try{if(localStorage.getItem('skynet-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content='dark';}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <link rel="dns-prefetch" href="https://formsubmit.co">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDWJHD9QR2"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JDWJHD9QR2');
-  </script>
   <title>Employee Security Escort Monitoring Atlanta | Skynet</title>
   <meta name="description" content="Live remote camera security escorts from our Marietta SOC for Atlanta employees closing up late or walking to parking areas.">
   <meta name="robots" content="index, follow">
@@ -131,9 +113,9 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
+  <link id="googleFonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" media="print">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap">
   </noscript>
   <link rel="stylesheet" href="/index.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f97316'/%3E%3Cpath d='M16 8 L10 14 L16 14 L14 24 L22 16 L16 16 Z' fill='white'/%3E%3C/svg%3E">
@@ -144,7 +126,7 @@
     <div class="container">
       <a href="/" class="logo" aria-label="Skynet Monitoring Home">
         <div class="logo-icon">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
             <path d="M13 2L3 14h9l-2 10 10-12h-9l2-10z" />
           </svg>
         </div>
@@ -158,14 +140,14 @@
         <a href="tel:+16783107570" class="nav-phone">(678) 310-7570</a>
         <a href="#contact" class="nav-cta">Get a Quote</a>
       </nav>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
-        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-moon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        <svg class="icon-sun" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
       </button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="container">
         <p class="breadcrumb"><a href="/">Home</a> / Employee Security Escorts</p>
@@ -220,7 +202,7 @@
         </div>
       </div>
     </section>
-    <section class="contact" id="contact">
+    <section class="contact" id="contact" tabindex="-1">
       <div class="container">
         <div class="contact-wrapper">
           <div class="contact-info">
@@ -230,28 +212,28 @@
             <div class="contact-details">
               <div class="contact-item">
                 <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                  <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
                 </div>
                 <div>
-                  <h4>Phone</h4>
+                  <h3>Phone</h3>
                   <a href="tel:+16783107570">(678) 310-7570</a>
                 </div>
               </div>
               <div class="contact-item">
                 <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                  <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
                 </div>
                 <div>
-                  <h4>Email</h4>
+                  <h3>Email</h3>
                   <a href="mailto:sales@skynetmonitoring.com">sales@skynetmonitoring.com</a>
                 </div>
               </div>
               <div class="contact-item">
                 <div class="contact-item-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+                  <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
                 </div>
                 <div>
-                  <h4>Operations Center</h4>
+                  <h3>Operations Center</h3>
                   <p>2470 Windy Hill Road, Suite 300<br>Marietta, GA 30067</p>
                 </div>
               </div>
@@ -265,7 +247,7 @@
               <input type="hidden" name="_captcha" value="false">
               <input type="hidden" name="_template" value="table">
               <input type="hidden" name="source_page" value="/virtual-escorts/">
-              <input type="text" name="_honey" style="display:none">
+              <input type="text" name="_honey" class="hp-field" tabindex="-1" aria-hidden="true" autocomplete="off">
               <div class="form-grid">
                 <div class="form-group">
                   <label for="name">Full Name *</label>
@@ -277,7 +259,7 @@
                 </div>
                 <div class="form-group">
                   <label for="email">Email Address *</label>
-                  <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required placeholder="john@company.com">
+                  <input type="email" id="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required placeholder="john@company.com">
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone Number *</label>
@@ -304,8 +286,8 @@
               </div>
               <div class="form-submit">
                 <button type="submit" class="btn btn-primary" id="submitBtn">
-                  Submit Assessment Request
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  <span class="btn-label">Submit Assessment Request</span>
+                  <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                 </button>
               </div>
               <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -320,13 +302,13 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a href="/" class="logo">
-            <div class="logo-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-2 10 10-12h-9l2-10z" fill="white" /></svg></div>
+            <div class="logo-icon"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-2 10 10-12h-9l2-10z" fill="white" /></svg></div>
             SKYNET <span>MONITORING</span>
           </a>
           <p>AI-powered virtual guard monitoring from our 24/7 Security Operations Center in Marietta, Georgia (2470 Windy Hill Road, Suite 300, Marietta, GA 30067), serving commercial properties across Metro Atlanta and Georgia.</p>
         </div>
         <div class="footer-col">
-          <h4>Services</h4>
+          <h2>Services</h2>
           <a href="/remote-video-monitoring/">Remote Video Monitoring</a>
           <a href="/alarm-verification/">AI Alarm Verification</a>
           <a href="/virtual-guard-tours/">Virtual Guard Tours</a>
@@ -335,7 +317,7 @@
           <a href="/remote-access-control/">Remote Access Control</a>
         </div>
         <div class="footer-col">
-          <h4>Industries</h4>
+          <h2>Industries</h2>
           <a href="/#industry-commercial">Commercial Properties</a>
           <a href="/construction-site-monitoring/">Construction Sites</a>
           <a href="/#industry-residential">Residential &amp; HOA</a>
@@ -344,7 +326,7 @@
           <a href="/#industry-government">Government</a>
         </div>
         <div class="footer-col">
-          <h4>Company</h4>
+          <h2>Company</h2>
           <a href="/about/">About</a>
           <a href="/#why-skynet">Why Skynet</a>
           <a href="#contact">Contact Us</a>
