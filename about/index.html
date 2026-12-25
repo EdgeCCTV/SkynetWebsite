@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://www.googletagmanager.com">
-  <link rel="dns-prefetch" href="https://formsubmit.co">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-JDWJHD9QR2"></script>
   <title>About Skynet Monitoring Atlanta | Marietta SOC</title>
   <meta name="description" content="Skynet Monitoring operates a 24/7 Security Operations Center in Marietta, GA protecting Metro Atlanta businesses. License LVU407024.">
@@ -227,10 +226,7 @@
           <div class="contact-form-wrapper">
             <h3>Request a Free Security Assessment</h3>
             <p>Tell us about your property, camera count, and monitoring hours.</p>
-            <form id="contactForm" action="https://formsubmit.co/sales@skynetmonitoring.com" method="POST">
-              <input type="hidden" name="_subject" value="New Assessment Request (About) — Skynet Monitoring">
-              <input type="hidden" name="_captcha" value="false">
-              <input type="hidden" name="_template" value="table">
+            <form id="contactForm" action="/api/contact/" method="POST">
               <input type="hidden" name="source_page" value="/about/">
               <input type="text" name="_honey" class="hp-field" tabindex="-1" aria-hidden="true" autocomplete="off">
               <div class="form-grid">

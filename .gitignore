@@ -3,6 +3,12 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
+# Dependencies & local env/build artifacts
+node_modules/
+.vercel/
+.env*
+!.env.example
+
 # Large files (GitHub limit is 100MB)
 # Skynet Outside Brocure FINAL.pdf is 137MB
 Skynet Outside Brocure FINAL.pdf

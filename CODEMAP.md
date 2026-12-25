@@ -9,7 +9,9 @@ Where files live in `/home/edgedev/Dev/Edge/Website - Skynet Monitoring`.
 | `CLAUDE.md` | Thin pointer to the doc reading order |
 | `index.html` | Homepage (edited directly) |
 | `index.css` | Shared stylesheet for homepage and generated inner pages |
-| `main.js` | Navigation, stats counter, FormSubmit AJAX handler, GA4 events |
+| `main.js` | Navigation, stats counter, `/api/contact/` fetch handler, GA4 events |
+| `api/contact.js` | Vercel Serverless Function for assessment form delivery via Gmail SMTP (`nodemailer`) |
+| `package.json` | Serverless runtime dependency (`nodemailer`) and `npm test` script (no `build` script) |
 | `scripts/build-pages.mjs` | Generator for all 9 inner pages — edit here, never hand-edit generated HTML |
 | `about/index.html` | Generated inner page (`/about/`) |
 | `remote-video-monitoring/index.html` | Generated inner page (`/remote-video-monitoring/`) |
