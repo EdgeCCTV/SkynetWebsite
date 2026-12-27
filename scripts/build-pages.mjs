@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const root = path.resolve(path.dirname(__filename), "..");
 const site = "https://skynetmonitoring.com";
-const lastmod = "2026-12-25";
+const lastmod = "2026-12-27";
 
 const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem('skynet-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content='dark';}}catch(e){}})();`;
 
@@ -415,7 +415,7 @@ const pages = [
           <li><strong>Documented Event Trails:</strong> Managers receive concise incident reports with direct video clips showing why an event was cleared or escalated.</li>
           <li><strong>Reduced False-Alarm Fines:</strong> Because only human-confirmed threats trigger police dispatch, your site avoids nuisance false-alarm citations across Fulton, Cobb, DeKalb, and Gwinnett jurisdictions.</li>
         </ul>
-        <h2>Seamless Pairing With Live Audio &amp; Guard Tours</h2>
+        <h2>Pairing Verified Alarms With Live Audio &amp; Guard Tours</h2>
         <p>Verified intrusion monitoring connects directly to <a href="/audio-intervention/">live audio intervention</a> so the operator who confirms a person on your loading dock can immediately issue a stern voice-down warning. For quiet periods where you also want proactive proof of perimeter integrity, add scheduled <a href="/virtual-guard-tours/">virtual guard tours</a> at closing, midnight, and pre-open.</p>`,
     faqs: [
       {
@@ -428,7 +428,7 @@ const pages = [
       },
       {
         q: "How fast are alarm triggers reviewed?",
-        a: "Our monitoring desk targets under-30-second triage on incoming verified alerts, depending on site connectivity and simultaneous escalation volume."
+        a: "Incoming alerts route straight to our live Marietta monitoring queue for prompt human review, depending on site connectivity and simultaneous activity."
       }
     ],
   },
@@ -449,11 +449,11 @@ const pages = [
         <ul>
           <li><strong>Custom Camera Route Checklist:</strong> You specify which gates, dumpster corrals, roof hatches, loading bays, and fuel islands our operators inspect on each pass.</li>
           <li><strong>Fixed Time Windows or On-Demand Checks:</strong> Common Metro Atlanta schedules include post-close verification, mid-night sweeps, and pre-opening readiness checks.</li>
-          <li><strong>Compliance &amp; Maintenance Flags:</strong> Beyond trespassing, tours catch propped doors, burnt-out lot lighting, blocked fire lanes, and offline cameras before workday disruptions.</li>
+          <li><strong>Site Condition &amp; Maintenance Flags:</strong> Beyond trespassing, tours catch propped doors, burnt-out lot lighting, blocked fire lanes, and offline cameras before workday disruptions.</li>
           <li><strong>Audit-Ready Tour Logs:</strong> Management receives regular timestamped summaries confirming each patrol ran as scheduled, along with clips from any exception.</li>
         </ul>
         <h2>Combining Tours With Continuous Alarm Coverage</h2>
-        <p>While <a href="/remote-video-monitoring/">remote video monitoring</a> responds within seconds to active intrusion lines, virtual guard tours verify static conditions that might never trip a motion line — like an unlocked bay door left open by the late shift. Together they deliver stronger coverage across Cobb, Fulton, and Gwinnett properties at a fraction of roving security contracts.</p>`,
+        <p>While <a href="/remote-video-monitoring/">remote video monitoring</a> responds in real time to active intrusion lines, virtual guard tours verify static conditions that might never trip a motion line — like an unlocked bay door left open by the late shift. Together they deliver stronger coverage across Cobb, Fulton, and Gwinnett properties at a fraction of roving security contracts.</p>`,
     faqs: [
       {
         q: "How often can virtual guard tours run each night?",
@@ -480,8 +480,8 @@ const pages = [
     lede: "High-output two-way IP horn speakers let our Marietta SOC speak directly to intruders in real time — stopping crime before glass breaks or equipment walks.",
     body: `
         <h2>Stop Trespassers Before Police Even Arrive</h2>
-        <p>Even a fast police response takes several minutes — plenty of time to pry a service door, strip copper wire, or smash truck windows. Live audio intervention closes that gap inside seconds. As soon as our Marietta Security Operations Center verifies an unauthorized person on your lot, the operator keys up the nearest outdoor speaker and speaks directly to them.</p>
-        <p>These are not pre-recorded robotic loops that repeaters quickly learn to ignore. Our operators address the person by specific details — clothing color, vehicle location, or exact corner of the building — proving a live person is watching in real time. Most trespassers leave the property immediately once challenged by voice.</p>
+        <p>Even a fast police response takes several minutes — plenty of time to pry a service door, strip copper wire, or smash truck windows. Live audio intervention closes that gap in real time. As soon as our Marietta Security Operations Center verifies an unauthorized person on your lot, the operator keys up the nearest outdoor speaker and speaks directly to them.</p>
+        <p>These are not pre-recorded robotic loops that repeaters quickly learn to ignore. Our operators address the person by specific details — clothing color, vehicle location, or exact corner of the building — proving a live person is watching in real time. Direct live challenges frequently drive trespassers off the lot before damage occurs.</p>
         <h2>Strategic Speaker Zones for Commercial Sites</h2>
         <ul>
           <li><strong>Dealership Inventory Rows:</strong> Challenge loiterers entering back lots or kneeling beside vehicles after closing hours.</li>
@@ -490,7 +490,7 @@ const pages = [
           <li><strong>Multifamily Amenities &amp; Gates:</strong> Clear unauthorized groups from pool decks, mailrooms, and entry barriers without confronting residents in person.</li>
         </ul>
         <h2>Adding Speakers to Existing Camera Installations</h2>
-        <p>If your Atlanta site already has IP cameras but lacks audio deterrence, our licensed partner Edge CCTV (GA License No. LVU407024) can mount PoE horn speakers tied directly into our SOC workflow. Paired with <a href="/alarm-verification/">AI alarm verification</a> and <a href="/remote-video-monitoring/">24/7 video monitoring</a>, audio intervention turns passive surveillance into immediate crime deterrence.</p>`,
+        <p>If your Atlanta site already has IP cameras but lacks audio deterrence, our licensed partner Edge CCTV (GA License No. LVU407024) can mount PoE horn speakers tied directly into our SOC workflow. Paired with <a href="/alarm-verification/">AI alarm verification</a> and <a href="/remote-video-monitoring/">24/7 video monitoring</a>, audio intervention turns passive surveillance into active crime deterrence.</p>`,
     faqs: [
       {
         q: "Are voice-down announcements pre-recorded or spoken live?",
@@ -523,11 +523,11 @@ const pages = [
         <ul>
           <li><strong>Check-In at Lockup or Arrival:</strong> A closing manager, technician, or late-shift associate contacts the Marietta desk when preparing to exit or open a facility.</li>
           <li><strong>Continuous Camera Handoff:</strong> The operator tracks the employee across exterior parking lot, walkway, and entry-door cameras in real time, keeping eyes on surrounding blind spots.</li>
-          <li><strong>Instant Audio &amp; Dispatch Escalation:</strong> If anyone loiters along the path or approaches unexpectedly, the operator triggers <a href="/audio-intervention/">live two-way audio</a> warnings and immediately dispatches police if required.</li>
+          <li><strong>Live Audio &amp; Dispatch Escalation:</strong> If anyone loiters along the path or approaches unexpectedly, the operator triggers <a href="/audio-intervention/">live two-way audio</a> warnings and requests police dispatch if required.</li>
           <li><strong>Timestamped Escort Log:</strong> Every escort session starts and closes with an audited timestamp tied to your site's post orders.</li>
         </ul>
         <h2>Ideal for Metro Atlanta Workplaces</h2>
-        <p>Commercial escorts integrate effortlessly onto sites already running <a href="/remote-video-monitoring/">remote video monitoring</a> or <a href="/remote-access-control/">remote access control</a>: retail managers in Buckhead and Perimeter, medical clinic staff leaving after dusk, warehouse supervisors locking rear bays along Fulton Industrial, and property managers showing suites after hours.</p>`,
+        <p>Commercial escorts work on sites already running <a href="/remote-video-monitoring/">remote video monitoring</a> or <a href="/remote-access-control/">remote access control</a>: retail managers in Buckhead and Perimeter, medical clinic staff leaving after dusk, warehouse supervisors locking rear bays along Fulton Industrial, and property managers showing suites after hours.</p>`,
     faqs: [
       {
         q: "Who is this service built for?",
@@ -555,7 +555,7 @@ const pages = [
     body: `
         <h2>Stop Leaving Gates Propped Open or Guard Shacks Understaffed</h2>
         <p>Unmanned gates create two costly problems for Atlanta logistics yards, HOA communities, and commercial properties: either drivers get stuck blocking street lanes for hours, or staff give out static PIN codes that stay active for months after contractors leave. Remote access control puts a live video operator in Marietta on your intercom and barrier gate around the clock.</p>
-        <p>When a delivery driver, utility tech, or after-hours visitor presses the call button, the audio/video call routes directly to our Security Operations Center. The agent sees the driver and license zone on camera, verifies credentials against your approved vendor schedule or callback rules, opens the gate remotely, and watches on video to confirm tailgating did not occur before the barrier closes.</p>
+        <p>When a delivery driver, utility tech, or after-hours visitor presses the call button, the audio/video call routes directly to our Security Operations Center. The agent sees the driver and vehicle at the gate on camera, verifies credentials against your approved vendor schedule or callback rules, opens the gate remotely, and watches on video to confirm tailgating did not occur before the barrier closes.</p>
         <h2>Gate &amp; Entry Functions Covered 24/7</h2>
         <ul>
           <li><strong>After-Hours Vendor &amp; Freight Entry:</strong> Verify bills of lading, technician work orders, or emergency utility dispatches before opening loading gates.</li>
@@ -564,7 +564,7 @@ const pages = [
           <li><strong>Searchable Access Audit Trails:</strong> Every entry request records who called, what was approved or denied, and linked video clips from the gate cameras.</li>
         </ul>
         <h2>Hardware Integration Under Georgia License LVU407024</h2>
-        <p>Need intercoms, IP relays, or gate-arm tie-ins? Sister division Edge CCTV handles compliant commercial access-control installation under Georgia Low Voltage Contractor License No. LVU407024. Combine gate screening with scheduled <a href="/virtual-guard-tours/">virtual guard tours</a> so operators also confirm perimeter gates lock cleanly throughout the night.</p>`,
+        <p>Need intercoms, IP relays, or gate-arm tie-ins? Sister division Edge CCTV handles commercial access-control installation under Georgia Low Voltage Contractor License No. LVU407024. Combine gate screening with scheduled <a href="/virtual-guard-tours/">virtual guard tours</a> so operators also confirm perimeter gates lock cleanly throughout the night.</p>`,
     faqs: [
       {
         q: "Can Skynet control existing lift gates and IP intercoms?",
@@ -592,10 +592,10 @@ const pages = [
     body: `
         <h2>Stop Jobsite Theft Without Paying Trailer Guard Overhead</h2>
         <p>Across Atlanta's fast-growing commercial and multifamily corridors — Midtown, Westside, Alpharetta, Marietta, and airport industrial parks — unstaffed nights and weekends invite copper stripping, tool-crib break-ins, appliance theft, and equipment tampering. One stolen skid-steer or cut electrical rough-in can stall subcontractors for weeks.</p>
-        <p>Skynet Monitoring delivers continuous after-hours protection from our Marietta Security Operations Center. High-mount site cameras, pole-mounted towers, and cellular links feed live alerts to operators who verify movement in seconds, issue booming two-way speaker voice-downs, and stay with local police dispatch until your laydown yard is secure again.</p>
+        <p>Skynet Monitoring delivers continuous after-hours protection from our Marietta Security Operations Center. High-mount site cameras, pole-mounted towers, and cellular links feed live alerts to operators who verify movement in real time, issue booming two-way speaker voice-downs, and stay with local police dispatch until your laydown yard is secure again.</p>
         <h2>Built Around Active Construction Workflows</h2>
         <ul>
-          <li><strong>Dynamic Perimeter &amp; Schedule Rules:</strong> Arming adjusts seamlessly around early-morning concrete pours, crane setups, and weekend trade shifts without false alarms.</li>
+          <li><strong>Dynamic Perimeter &amp; Schedule Rules:</strong> Arming adjusts around early-morning concrete pours, crane setups, and weekend trade shifts without false alarms.</li>
           <li><strong>Temporary-Power &amp; Cellular Ready:</strong> Paired with solar-trailer rentals or temporary power poles via sister divisions Edge CCTV and Security Cameras Atlanta, monitoring goes live long before permanent fiber arrives.</li>
           <li><strong>Gate &amp; Laydown Accountability:</strong> Combine <a href="/audio-intervention/">live audio intervention</a> with opening/closing <a href="/virtual-guard-tours/">virtual guard tours</a> to verify conex boxes, fuel tanks, and perimeter fencing stay sealed.</li>
           <li><strong>Camera Health Watch:</strong> Power drops and offline feeds are flagged proactively by the monitoring desk instead of being discovered after a weekend loss.</li>
@@ -638,7 +638,7 @@ const pages = [
           <li><strong>Dealer Morning Briefings:</strong> Receive clear incident clips and after-hours summaries so general managers know exactly what happened overnight.</li>
         </ul>
         <h2>Existing Cameras or Fresh Upgrade — Zero Guard Gaps</h2>
-        <p>Most franchise and independent lots already have dozens of outdoor cameras that simply need live human eyes and speakers added. Where blind spots exist, licensed partner Edge CCTV (GA License LVU407024) upgrades night-color cameras and weatherproof horn speakers seamlessly alongside <a href="/alarm-verification/">AI alarm verification</a> and <a href="/audio-intervention/">live audio deterrence</a>.</p>`,
+        <p>Most franchise and independent lots already have dozens of outdoor cameras that simply need live human eyes and speakers added. Where blind spots exist, licensed partner Edge CCTV (GA License LVU407024) upgrades night-color cameras and weatherproof horn speakers alongside <a href="/alarm-verification/">AI alarm verification</a> and <a href="/audio-intervention/">live audio deterrence</a>.</p>`,
     faqs: [
       {
         q: "Can you monitor our existing dealership camera system?",
@@ -650,7 +650,7 @@ const pages = [
       },
       {
         q: "Why add live horn speakers on top of perimeter cameras?",
-        a: "Calling out an intruder by vehicle row and jacket color drives most crews off the lot within seconds — preventing broken glass, wheel damage, or cut exhaust systems before police arrive."
+        a: "Calling out an intruder by vehicle row and jacket color often drives intruders off the lot promptly — preventing broken glass, wheel damage, or cut exhaust systems before police arrive."
       }
     ],
   },
@@ -672,9 +672,9 @@ const pages = [
         <h2>One Integrated Team From Hardware to Live Response</h2>
         <p>Most monitoring providers never walk your site — they rely on unfamiliar third-party installers and generic central stations thousands of miles away. Skynet Monitoring works side-by-side with our sister brands, <a href="https://edgebusinesssecuritycameras.com/" target="_blank" rel="noopener">Edge CCTV</a> (Georgia Low Voltage Contractor License No. LVU407024) and <a href="https://securitycamerasatlanta.com/" target="_blank" rel="noopener">Security Cameras Atlanta</a>.</p>
         <ul>
-          <li><strong>Hardware &amp; Cabling Compliance:</strong> When your facility needs 4K IP cameras, PoE horn speakers, access-control relays, or mobile surveillance trailers, Edge CCTV handles design and installation across Metro Atlanta and Georgia.</li>
+          <li><strong>Hardware &amp; Cabling Installation:</strong> When your facility needs 4K IP cameras, PoE horn speakers, access-control relays, or mobile surveillance trailers, Edge CCTV handles design and installation across Metro Atlanta and Georgia.</li>
           <li><strong>Human-Verified Monitoring:</strong> Our Marietta operators provide <a href="/remote-video-monitoring/">remote video monitoring</a>, <a href="/alarm-verification/">AI alarm verification</a>, <a href="/virtual-guard-tours/">virtual guard tours</a>, <a href="/audio-intervention/">live audio intervention</a>, <a href="/virtual-escorts/">employee security escorts</a>, and <a href="/remote-access-control/">remote access control</a>.</li>
-          <li><strong>Transparent Scope &amp; Pricing:</strong> Virtual guard coverage typically costs up to 90% less than staffing an on-site guard post around the clock and targets under-30-second alarm triage, scoped precisely to your camera count and hours during a free site assessment.</li>
+          <li><strong>Transparent Scope &amp; Pricing:</strong> Virtual guard coverage typically costs up to 90% less than staffing an on-site guard post around the clock with live human alarm review scoped precisely to your camera count and monitoring hours during a free site assessment.</li>
         </ul>`,
     faqs: [
       {

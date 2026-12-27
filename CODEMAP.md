@@ -13,6 +13,9 @@ Where files live in `/home/edgedev/Dev/Edge/Website - Skynet Monitoring`.
 | `api/contact.js` | Vercel Serverless Function for assessment form delivery via Gmail SMTP (`nodemailer`) |
 | `package.json` | Serverless runtime dependency (`nodemailer`) and `npm test` script (no `build` script) |
 | `scripts/build-pages.mjs` | Generator for all 9 inner pages — edit here, never hand-edit generated HTML |
+| `tests/contact.test.mjs` | Unit tests for `/api/contact/` validation, rate limiting, and SMTP handling |
+| `tests/site-verify.test.mjs` | Static site verification: sitemap parity, CSP hash, FAQPage JSON-LD parity, and public-copy/claims guards |
+| `.github/workflows/ci.yml` | GitHub Actions CI running `npm test` and generated-page drift check |
 | `about/index.html` | Generated inner page (`/about/`) |
 | `remote-video-monitoring/index.html` | Generated inner page (`/remote-video-monitoring/`) |
 | `alarm-verification/index.html` | Generated inner page (`/alarm-verification/`) |
