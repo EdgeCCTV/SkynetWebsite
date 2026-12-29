@@ -52,7 +52,7 @@ const header = `  <header class="header" id="header">
         <a href="tel:+16783107570" class="nav-phone">(678) 310-7570</a>
         <a href="#contact" class="nav-cta">Get a Quote</a>
       </nav>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme">
+      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Dark theme" title="Switch to dark theme">
         <svg class="icon-moon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
         <svg class="icon-sun" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
       </button>
@@ -177,19 +177,23 @@ function renderContactSection(page) {
               <div class="form-grid">
                 <div class="form-group">
                   <label for="name">Full Name *</label>
-                  <input type="text" id="name" name="name" autocomplete="name" required placeholder="John Smith">
+                  <input type="text" id="name" name="name" autocomplete="name" minlength="2" maxlength="120" required aria-describedby="name-error" placeholder="John Smith">
+                  <p class="field-error" id="name-error"></p>
                 </div>
                 <div class="form-group">
                   <label for="company">Company</label>
-                  <input type="text" id="company" name="company" autocomplete="organization" placeholder="Your company name">
+                  <input type="text" id="company" name="company" autocomplete="organization" maxlength="160" aria-describedby="company-error" placeholder="Your company name">
+                  <p class="field-error" id="company-error"></p>
                 </div>
                 <div class="form-group">
                   <label for="email">Email Address *</label>
-                  <input type="email" id="email" name="email" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" required placeholder="john@company.com">
+                  <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" autocorrect="off" autocapitalize="none" spellcheck="false" required aria-describedby="email-error" placeholder="john@company.com">
+                  <p class="field-error" id="email-error"></p>
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone Number *</label>
-                  <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="(678) 555-0199">
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" minlength="7" maxlength="40" required aria-describedby="phone-error" placeholder="(678) 555-0199">
+                  <p class="field-error" id="phone-error"></p>
                 </div>
                 <div class="form-group full-width">
                   <label for="property-type">Property Type</label>
@@ -207,7 +211,8 @@ function renderContactSection(page) {
                 </div>
                 <div class="form-group full-width">
                   <label for="message">Tell Us About Your Security Needs</label>
-                  <textarea id="message" name="message" placeholder="Describe your Atlanta-area property, current cameras or gates, and overnight monitoring needs..."></textarea>
+                  <textarea id="message" name="message" maxlength="4000" aria-describedby="message-error" placeholder="Describe your Atlanta-area property, current cameras or gates, and overnight monitoring needs..."></textarea>
+                  <p class="field-error" id="message-error"></p>
                 </div>
               </div>
               <div class="form-submit">
@@ -326,7 +331,7 @@ ${header}
   <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="container">
-        <p class="breadcrumb"><a href="/">Home</a> / ${page.crumb}</p>
+        <nav aria-label="Breadcrumb" class="breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">${page.crumb}</li></ol></nav>
         <h1>${page.h1}</h1>
         <p class="lede">${page.lede}</p>
         <div class="page-hero-actions">
@@ -361,7 +366,6 @@ const pages = [
     slug: "remote-video-monitoring",
     crumb: "Remote Video Monitoring",
     serviceType: "Remote Video Monitoring",
-    defaultProperty: "commercial",
     title: "Remote Video Monitoring Atlanta | Skynet Monitoring",
     description: "24/7 live remote video monitoring from our Marietta SOC for Atlanta commercial properties. Call (678) 310-7570 for a site assessment.",
     h1: "Remote Video Monitoring in Atlanta, GA",
@@ -399,7 +403,6 @@ const pages = [
     slug: "alarm-verification",
     crumb: "AI Alarm Verification",
     serviceType: "AI Alarm Verification",
-    defaultProperty: "commercial",
     title: "AI Alarm Verification Atlanta | Skynet Monitoring",
     description: "Human-verified AI alarm monitoring in Atlanta. Our Marietta operations center filters weather and animals before requesting police dispatch.",
     h1: "AI-Assisted Alarm Verification in Atlanta",
@@ -436,7 +439,6 @@ const pages = [
     slug: "virtual-guard-tours",
     crumb: "Virtual Guard Tours",
     serviceType: "Virtual Guard Tours",
-    defaultProperty: "commercial",
     title: "Virtual Guard Tours Atlanta | Skynet Monitoring",
     description: "Scheduled virtual guard camera patrols across Metro Atlanta gates, loading docks, and lots from our Marietta SOC. Call (678) 310-7570.",
     h1: "Virtual Guard Tours for Atlanta Properties",
@@ -473,7 +475,6 @@ const pages = [
     slug: "audio-intervention",
     crumb: "Live Audio Intervention",
     serviceType: "Live Audio Intervention",
-    defaultProperty: "commercial",
     title: "Live Audio Intervention Atlanta | Skynet Monitoring",
     description: "Two-way live audio voice-down deterrence from our Marietta monitoring desk stops Atlanta trespassers before theft or damage happens.",
     h1: "Live Audio Intervention in Atlanta",
@@ -510,7 +511,6 @@ const pages = [
     slug: "virtual-escorts",
     crumb: "Employee Security Escorts",
     serviceType: "Employee Security Escort Monitoring",
-    defaultProperty: "commercial",
     title: "Employee Security Escort Monitoring Atlanta | Skynet",
     description: "Live remote camera security escorts from our Marietta SOC for Atlanta employees closing up late or walking to parking areas.",
     h1: "Remote Security Camera Escorts for Atlanta Staff",
@@ -547,7 +547,6 @@ const pages = [
     slug: "remote-access-control",
     crumb: "Remote Access Control",
     serviceType: "Remote Access Control",
-    defaultProperty: "commercial",
     title: "Remote Access Control Monitoring Atlanta | Skynet",
     description: "24/7 remote gate, barrier, and delivery door access control from our Marietta SOC for Atlanta commercial sites, yards, and HOAs.",
     h1: "Remote Gate &amp; Door Access Control in Atlanta",
@@ -658,7 +657,6 @@ const pages = [
     slug: "about",
     crumb: "About",
     serviceType: null,
-    defaultProperty: "commercial",
     title: "About Skynet Monitoring Atlanta | Marietta SOC",
     description: "Skynet Monitoring operates a 24/7 Security Operations Center in Marietta, GA protecting Metro Atlanta businesses. License LVU407024.",
     h1: "About Skynet Monitoring in Marietta, GA",
