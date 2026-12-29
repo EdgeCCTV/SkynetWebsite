@@ -15,7 +15,8 @@ Track 1 fixes from the UI design audit for `skynetmonitoring.com`.
   - Added left accent borders, subtle tint backgrounds, and CSS `::before` prefixes (`"Confirmed: "` / `"Error: "`).
 - **WCAG AA contrast (`index.css`):**
   - Darkened light-mode `.text-gradient` to `--orange-700 -> --orange-800` while keeping `--orange-400 -> --orange-500` scoped to `.hero .text-gradient` and `[data-theme="dark"] .text-gradient`.
-  - Raised light input borders to `--gray-500`, select chevron stroke to `#52525b` with `padding-right: 40px`, dark input borders to `rgba(255, 255, 255, 0.38)`, and dark `.page-hero-phone` border to `rgba(255, 255, 255, 0.32)`.
+  - Raised light input borders to `--gray-500`, select chevron stroke to `#52525b` with `padding-right: 40px` and explicit `background-size: 16px`, dark input borders to `rgba(255, 255, 255, 0.38)`, and dark `.page-hero-phone` border to `rgba(255, 255, 255, 0.32)`.
+  - Fixed dark-mode `<select>` chevron tiling by replacing shorthand `background: #0c0c0e` with `background-color: #0c0c0e` on `[data-theme="dark"] .form-group input, textarea, select`, keeping `background-repeat: no-repeat`, `background-position: right 12px center`, and `background-size: 16px` intact.
   - Tightened dark hero scrim (`0.72 -> 0.84 -> 1`) and gave `.hero-badge` a `rgba(12, 12, 16, 0.72)` backdrop.
 - **Form validation parity & submit states (`index.html`, `scripts/build-pages.mjs`, `main.js`, `index.css`):**
   - Enabled `contactForm.noValidate = true` in JS and added `minlength`/`maxlength`/`inputmode`/`aria-describedby` + `.field-error` elements on both homepage and generated inner pages.

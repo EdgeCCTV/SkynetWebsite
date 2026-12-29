@@ -1231,6 +1231,7 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2352525b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
+  background-size: 16px;
 }
 
 .form-submit {
@@ -1506,7 +1507,7 @@ button {
 [data-theme="dark"] .form-group input,
 [data-theme="dark"] .form-group textarea,
 [data-theme="dark"] .form-group select {
-  background: #0c0c0e;
+  background-color: #0c0c0e;
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.38);
 }
