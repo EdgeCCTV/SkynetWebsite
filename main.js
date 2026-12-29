@@ -51,10 +51,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (colorSchemeMeta) colorSchemeMeta.content = 'light';
         }
         if (themeToggle) {
-            const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+            const title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
             themeToggle.setAttribute('aria-pressed', String(isDark));
-            themeToggle.setAttribute('aria-label', label);
-            themeToggle.setAttribute('title', label);
+            themeToggle.setAttribute('aria-label', 'Dark theme');
+            themeToggle.setAttribute('title', title);
         }
     }
 
@@ -86,10 +86,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Mobile Menu Toggle ---
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const skipLink = document.querySelector('.skip-link');
     const mainEl = document.querySelector('main');
     const footerEl = document.querySelector('footer');
 
     function setPageInert(isInert) {
+        if (skipLink) skipLink.inert = isInert;
         if (mainEl) mainEl.inert = isInert;
         if (footerEl) footerEl.inert = isInert;
     }
@@ -133,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Reset drawer state when resizing past the mobile breakpoint
         if (window.matchMedia) {
-            const mobileMedia = window.matchMedia('(max-width: 768px)');
+            const mobileMedia = window.matchMedia('(max-width: 960px)');
             const onMediaChange = (e) => {
                 if (!e.matches && navLinks.classList.contains('open')) {
                     closeMobileMenu(false);
@@ -226,22 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    const parent = entry.target.parentElement;
-                    let delay = 0;
-                    if (parent) {
-                        const siblings = parent.querySelectorAll('.reveal');
-                        siblings.forEach((sib, i) => {
-                            if (sib === entry.target) delay = i * 80;
-                        });
-                    }
-
-                    setTimeout(() => {
-                        entry.target.classList.add('visible');
-                    }, delay);
-
-                    revealObserver.unobserve(entry.target);
-                } else if (entry.boundingClientRect.top < window.innerHeight) {
+                if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
                     entry.target.classList.add('visible');
                     revealObserver.unobserve(entry.target);
                 }
@@ -287,21 +274,40 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (contactForm && formStatus && submitBtn) {
+        // Use JS validation when JS is active while keeping native constraints without JS
+        contactForm.noValidate = true;
+
         if (new URLSearchParams(window.location.search).get('submitted') === '1') {
             formStatus.textContent = 'Thank you! We\'ll be in touch within 24 hours.';
             formStatus.className = 'form-status success';
         }
 
         const nameInput = document.getElementById('name');
+        const companyInput = document.getElementById('company');
         const emailInput = document.getElementById('email');
         const phoneInput = document.getElementById('phone');
+        const messageInput = document.getElementById('message');
         const submitLabel = submitBtn.querySelector('.btn-label');
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        const PHONE_DIGITS_RE = /^\D*(?:\d\D*){7,}$/;
         let isSubmitting = false;
 
-        [nameInput, emailInput, phoneInput].forEach(input => {
+        function setFieldError(input, message) {
+            if (!input) return;
+            const errorEl = document.getElementById(`${input.id}-error`);
+            if (message) {
+                input.setAttribute('aria-invalid', 'true');
+                if (errorEl) errorEl.textContent = message;
+            } else {
+                input.removeAttribute('aria-invalid');
+                if (errorEl) errorEl.textContent = '';
+            }
+        }
+
+        [nameInput, companyInput, emailInput, phoneInput, messageInput].forEach(input => {
             if (!input) return;
             input.addEventListener('input', () => {
-                input.removeAttribute('aria-invalid');
+                setFieldError(input, '');
             });
         });
 
@@ -312,22 +318,54 @@ document.addEventListener('DOMContentLoaded', () => {
             const name = nameInput ? nameInput.value.trim() : '';
             const email = emailInput ? emailInput.value.trim() : '';
             const phone = phoneInput ? phoneInput.value.trim() : '';
-            const companyVal = document.getElementById('company')?.value.trim() || '';
+            const companyVal = companyInput ? companyInput.value.trim() : '';
             const propVal = document.getElementById('property-type')?.value || '';
-            const msgVal = document.getElementById('message')?.value.trim() || '';
+            const msgVal = messageInput ? messageInput.value.trim() : '';
             const sourcePage = contactForm.querySelector('input[name="source_page"]')?.value || window.location.pathname;
             const honeyVal = contactForm.querySelector('input[name="_honey"]')?.value || '';
 
-            const invalidFields = [];
-            if (!name && nameInput) invalidFields.push(nameInput);
-            if ((!email || !emailInput.checkValidity()) && emailInput) invalidFields.push(emailInput);
-            if (!phone && phoneInput) invalidFields.push(phoneInput);
+            const fieldErrors = [];
+            if (nameInput) {
+                if (name.length < 2 || name.length > 120) {
+                    fieldErrors.push([nameInput, 'Please enter your full name (2–120 characters).']);
+                } else {
+                    setFieldError(nameInput, '');
+                }
+            }
+            if (companyInput) {
+                if (companyVal.length > 160) {
+                    fieldErrors.push([companyInput, 'Company name must be 160 characters or fewer.']);
+                } else {
+                    setFieldError(companyInput, '');
+                }
+            }
+            if (emailInput) {
+                if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+                    fieldErrors.push([emailInput, 'Please enter a valid email address.']);
+                } else {
+                    setFieldError(emailInput, '');
+                }
+            }
+            if (phoneInput) {
+                if (phone.length < 7 || phone.length > 40 || !PHONE_DIGITS_RE.test(phone)) {
+                    fieldErrors.push([phoneInput, 'Please enter a valid phone number.']);
+                } else {
+                    setFieldError(phoneInput, '');
+                }
+            }
+            if (messageInput) {
+                if (msgVal.length > 4000) {
+                    fieldErrors.push([messageInput, 'Message must be 4,000 characters or fewer.']);
+                } else {
+                    setFieldError(messageInput, '');
+                }
+            }
 
-            if (invalidFields.length > 0) {
-                invalidFields.forEach(field => field.setAttribute('aria-invalid', 'true'));
-                formStatus.textContent = 'Please complete all required fields with valid information.';
+            if (fieldErrors.length > 0) {
+                fieldErrors.forEach(([field, msg]) => setFieldError(field, msg));
+                formStatus.textContent = 'Please fix the highlighted fields above.';
                 formStatus.className = 'form-status error';
-                invalidFields[0].focus();
+                fieldErrors[0][0].focus();
                 return;
             }
 
@@ -336,6 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
             formStatus.className = 'form-status';
             isSubmitting = true;
             submitBtn.disabled = true;
+            submitBtn.setAttribute('aria-busy', 'true');
             if (submitLabel) submitLabel.textContent = 'Sending...';
 
             const controller = new AbortController();
@@ -367,13 +406,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     formStatus.textContent = 'Thank you! We\'ll be in touch within 24 hours.';
                     formStatus.className = 'form-status success';
                     contactForm.reset();
+                    [nameInput, companyInput, emailInput, phoneInput, messageInput].forEach(input => setFieldError(input, ''));
                     if (typeof window.gtag === 'function') {
                         window.gtag('event', 'generate_lead', {
                             form_location: window.location.pathname,
                             method: 'api_contact'
                         });
                     }
-                } else if (response.status === 400 && data && typeof data.error === 'string') {
+                } else if ([400, 413, 429].includes(response.status) && data && typeof data.error === 'string') {
                     formStatus.textContent = data.error;
                     formStatus.className = 'form-status error';
                 } else {
@@ -385,6 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearTimeout(timeoutId);
                 isSubmitting = false;
                 submitBtn.disabled = false;
+                submitBtn.removeAttribute('aria-busy');
                 if (submitLabel) submitLabel.textContent = 'Submit Assessment Request';
             }
         });
@@ -408,78 +449,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
-
-    // --- Animate stat numbers ---
-    function animateCounter(element, target) {
-        if (prefersReducedMotion || !/^(?:<|Up to )?\d+(?:\.\d+)?(?:\+|%|s)?$/i.test(target)) {
-            element.textContent = target;
-            return;
-        }
-
-        const duration = 1500;
-        const hasPercent = target.includes('%');
-        const hasPlus = target.includes('+');
-        const hasSuffix = /s$/i.test(target);
-        const prefixMatch = target.match(/^(Up to |<)/i);
-        const prefix = prefixMatch ? prefixMatch[1] : '';
-
-        const numericStr = target.replace(/[^0-9.]/g, '');
-        const numericVal = parseFloat(numericStr);
-
-        if (isNaN(numericVal)) {
-            element.textContent = target;
-            return;
-        }
-
-        const hasDecimal = numericStr.includes('.');
-        const startTime = performance.now();
-
-        function update(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
-
-            const current = eased * numericVal;
-            const display = hasDecimal ? current.toFixed(1) : Math.floor(current).toString();
-
-            let suffix = '';
-            if (hasPercent) suffix = '%';
-            if (hasPlus) suffix = '+';
-            if (hasSuffix && !hasPercent && !hasPlus) suffix = 's';
-
-            element.textContent = prefix + display + suffix;
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            } else {
-                element.textContent = target; // ensure exact final value
-            }
-        }
-
-        requestAnimationFrame(update);
-    }
-
-    // Observe stat cards for counter animation
-    const statElements = document.querySelectorAll('.stat-card .stat-figure, .hero-stat .stat-figure');
-
-    if (statElements.length > 0 && 'IntersectionObserver' in window) {
-        statElements.forEach(el => {
-            el.dataset.target = el.textContent.trim();
-        });
-
-        const statObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = entry.target.dataset.target;
-                    if (target) {
-                        animateCounter(entry.target, target);
-                    }
-                    statObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        statElements.forEach(el => statObserver.observe(el));
-    }
 
 });
